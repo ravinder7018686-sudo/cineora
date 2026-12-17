@@ -1,1 +1,388 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Cineora - Entertainment Without Limits</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#111;position:sticky;top:0;z-index:10;padding:15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929}
+.logo{font-size:25px;font-weight:bold;color:#ff2638}
+.logo span{color:white}
+button{border:0;cursor:pointer}
+.menu-btn{background:#222;color:white;padding:10px 13px;border-radius:7px}
+nav{display:flex;gap:9px;overflow-x:auto;padding:13px;background:#111}
+nav button{background:#222;color:#ddd;padding:10px 15px;border-radius:20px;white-space:nowrap}
+nav button.active{background:#e50924;color:white}
+.search{padding:12px}
+.search input,.admin input,.admin textarea,.admin select{
+width:100%;padding:13px;background:#1b1b1b;border:1px solid #333;
+color:white;border-radius:7px;margin:6px 0;outline:none
+}
+.hero{margin:12px;padding:25px 18px;background:linear-gradient(120deg,#50000d,#16090b,#090909);border-radius:12px;min-height:170px;display:flex;flex-direction:column;justify-content:end}
+.hero h1{font-size:27px;margin-bottom:8px}
+.hero p{color:#ddd;font-size:13px}
+.section-title{padding:15px;font-size:19px}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:12px}
+.movie{background:#171717;border-radius:9px;overflow:hidden;cursor:pointer;border:1px solid #292929}
+.movie img{width:100%;height:220px;object-fit:cover;background:#222}
+.movie-info{padding:10px}
+.movie-info h3{font-size:14px;margin-bottom:5px}
+.movie-info p{font-size:11px;color:#aaa}
+.play-label{display:inline-block;color:#ff3547;font-size:11px;margin-top:7px}
+.ad-box{margin:15px auto;text-align:center;max-width:100%;overflow:hidden}
+.ad-label{font-size:10px;color:#777;margin-bottom:5px}
+.page{padding:15px;display:none}
+.page.active{display:block}
+.back{background:#292929;color:white;padding:10px 15px;border-radius:6px;margin-bottom:15px}
+.detail img{width:100%;height:260px;object-fit:cover;border-radius:10px}
+.detail h2{margin:15px 0 8px}
+.detail p{color:#bbb;line-height:1.6;font-size:14px}
+.red-btn{background:#e50924;color:white;padding:13px 20px;border-radius:7px;margin-top:15px;width:100%;font-weight:bold}
+video{width:100%;background:black;margin-top:10px;border-radius:8px}
+.admin{padding:15px}
+.admin h2{margin:15px 0}
+.admin label{display:block;margin-top:10px;color:#ccc;font-size:13px}
+.admin-item{background:#1b1b1b;padding:12px;margin:10px 0;border-radius:8px}
+.admin-item button{padding:8px 12px;margin:6px 5px 0 0;border-radius:5px}
+.delete{background:#a90017;color:white}
+.edit{background:#333;color:white}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+.hidden{display:none!important}
+#playerPage{padding:12px}
+#playerTitle{margin:15px 0}
+.empty{text-align:center;color:#888;padding:35px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CINE<span>ORA</span></div>
+  <button class="menu-btn" onclick="showPage('adminPage')">Admin</button>
+</header>
+
+<nav id="categoryNav">
+  <button class="active" onclick="filterMovies('All',this)">All</button>
+  <button onclick="filterMovies('Action',this)">Action</button>
+  <button onclick="filterMovies('Drama',this)">Drama</button>
+  <button onclick="filterMovies('Romance',this)">Romance</button>
+  <button onclick="filterMovies('Thriller',this)">Thriller</button>
+  <button onclick="filterMovies('Comedy',this)">Comedy</button>
+  <button onclick="filterMovies('Other',this)">Other</button>
+</nav>
+
+<div id="homePage">
+  <div class="search">
+    <input id="searchInput" placeholder="Search movies and web series..." oninput="renderMovies()">
+  </div>
+
+  <div class="hero">
+    <h1>Entertainment Without Limits</h1>
+    <p>Discover movies and web series on Cineora.</p>
+  </div>
+
+  <div class="ad-box">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <div id="container-54e9623b12ab2cbfd2fb26616d5896a1"></div>
+    <script async="async" data-cfasync="false" src="https://bauval.org/21/54e9623b12ab2cbfd2fb26616d5896a1"></script>
+  </div>
+
+  <h2 class="section-title">Latest Movies & Web Series</h2>
+  <div class="movies" id="movieGrid"></div>
+
+  <div class="ad-box">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <script>
+    (function(){
+      var s=document.createElement('script');
+      s.src='https://bauval.org/22/f3883f2de5b654945f97e70e91d07d9b';
+      document.currentScript.parentNode.appendChild(s);
+    })();
+    </script>
+  </div>
+</div>
+
+<div class="page" id="detailPage">
+  <button class="back" onclick="showPage('homePage')">← Back</button>
+  <div class="detail">
+    <img id="detailPoster" src="" alt="Poster">
+    <h2 id="detailTitle"></h2>
+    <p id="detailCategory"></p>
+    <p id="detailDescription"></p>
+    <button class="red-btn" onclick="startMovie()">▶ PLAY NOW</button>
+  </div>
+  <div class="ad-box">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <script>
+    (function(){
+      var s=document.createElement('script');
+      s.src='https://bauval.org/22/9e76b66355b4e969ce17026fbcd073d7';
+      document.currentScript.parentNode.appendChild(s);
+    })();
+    </script>
+  </div>
+</div>
+
+<div class="page" id="playerPage">
+  <button class="back" onclick="showPage('detailPage')">← Back</button>
+  <h2 id="playerTitle"></h2>
+  <video id="videoPlayer" controls playsinline></video>
+  <p style="color:#aaa;margin-top:12px;font-size:13px">
+    Enjoy watching on Cineora.
+  </p>
+</div>
+
+<div class="page" id="adminPage">
+  <button class="back" onclick="showPage('homePage')">← Home</button>
+  <div id="adminLogin">
+    <h2>Admin Login</h2>
+    <input type="password" id="adminPassword" placeholder="Enter admin password">
+    <button class="red-btn" onclick="loginAdmin()">LOGIN</button>
+    <p style="color:#888;font-size:12px;margin-top:10px">Demo password: 1234</p>
+  </div>
+
+  <div class="admin hidden" id="adminDashboard">
+    <h2>Admin Dashboard</h2>
+    <p style="color:#aaa">Add a movie or full-length web series video.</p>
+
+    <label>Movie / Web Series Title</label>
+    <input id="movieTitle" placeholder="Enter title">
+
+    <label>Category</label>
+    <select id="movieCategory">
+      <option>Action</option>
+      <option>Drama</option>
+      <option>Romance</option>
+      <option>Thriller</option>
+      <option>Comedy</option>
+      <option>Other</option>
+    </select>
+
+    <label>Poster Image URL</label>
+    <input id="moviePoster" placeholder="https://example.com/poster.jpg">
+
+    <label>Full Video URL (MP4)</label>
+    <input id="movieVideo" placeholder="https://example.com/video.mp4">
+
+    <label>Description</label>
+    <textarea id="movieDescription" rows="4" placeholder="Write description"></textarea>
+
+    <button class="red-btn" id="saveButton" onclick="saveMovie()">+ ADD CONTENT</button>
+
+    <h2>Manage Content</h2>
+    <div id="adminMovieList"></div>
+    <button class="red-btn" onclick="logoutAdmin()">LOGOUT</button>
+  </div>
+</div>
+
+<div class="ad-box">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <script>
+  (function(){
+    var s=document.createElement('script');
+    s.src='https://bauval.org/22/f301171f6ac3b841173f4df74e980a00';
+    document.currentScript.parentNode.appendChild(s);
+  })();
+  </script>
+</div>
+
+<footer>
+  <div class="logo">CINEORA</div>
+  <p>Entertainment Without Limits</p>
+  <p style="margin-top:10px">© 2026 Cineora. All rights reserved.</p>
+</footer>
+
+<script>
+let movies = JSON.parse(localStorage.getItem("cineora_movies") || "[]");
+let selectedMovie = null;
+let editId = null;
+let currentCategory = "All";
+
+function saveData(){
+  localStorage.setItem("cineora_movies",JSON.stringify(movies));
+}
+
+function showPage(pageId){
+  document.querySelectorAll("#homePage,.page").forEach(p=>p.classList.remove("active"));
+  if(pageId==="homePage"){
+    document.getElementById("homePage").style.display="block";
+    document.getElementById("homePage").classList.add("active");
+  }else{
+    document.getElementById("homePage").style.display="none";
+    document.getElementById(pageId).classList.add("active");
+  }
+  window.scrollTo(0,0);
+}
+
+function renderMovies(){
+  const grid=document.getElementById("movieGrid");
+  const search=document.getElementById("searchInput").value.toLowerCase();
+
+  const filtered=movies.filter(m=>{
+    const matchesCategory=currentCategory==="All"||m.category===currentCategory;
+    const matchesSearch=m.title.toLowerCase().includes(search);
+    return matchesCategory&&matchesSearch;
+  });
+
+  if(filtered.length===0){
+    grid.innerHTML='<div class="empty" style="grid-column:1/-1">No content found.</div>';
+    return;
+  }
+
+  grid.innerHTML=filtered.map(m=>`
+    <div class="movie" onclick="openMovie('${m.id}')">
+      <img src="${escapeHTML(m.poster)}" alt="Poster" onerror="this.src='https://placehold.co/400x600/171717/ffffff?text=Cineora'">
+      <div class="movie-info">
+        <h3>${escapeHTML(m.title)}</h3>
+        <p>${escapeHTML(m.category)}</p>
+        <span class="play-label">▶ WATCH NOW</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value||"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function filterMovies(category,button){
+  currentCategory=category;
+  document.querySelectorAll("#categoryNav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderMovies();
+}
+
+function openMovie(id){
+  selectedMovie=movies.find(m=>m.id===id);
+  if(!selectedMovie)return;
+
+  document.getElementById("detailPoster").src=selectedMovie.poster;
+  document.getElementById("detailTitle").textContent=selectedMovie.title;
+  document.getElementById("detailCategory").textContent=selectedMovie.category;
+  document.getElementById("detailDescription").textContent=selectedMovie.description;
+  showPage("detailPage");
+}
+
+function startMovie(){
+  if(!selectedMovie)return;
+  document.getElementById("playerTitle").textContent=selectedMovie.title;
+  const player=document.getElementById("videoPlayer");
+  player.src=selectedMovie.video;
+  showPage("playerPage");
+  player.play().catch(()=>{});
+}
+
+function loginAdmin(){
+  if(document.getElementById("adminPassword").value==="1234"){
+    document.getElementById("adminLogin").classList.add("hidden");
+    document("adminDashboard").classList.remove("hidden");
+    renderAdmin();
+  }else{
+    alert("Incorrect password");
+  }
+}
+
+function logoutAdmin(){
+  document.getElementById("adminDashboard").classList.add("hidden");
+  document.getElementById("adminLogin").classList.remove("hidden");
+  document.getElementById("adminPassword").value="";
+  showPage("homePage");
+}
+
+function saveMovie(){
+  const title=document.getElementById("movieTitle").value.trim();
+  const category=document.getElementById("movieCategory").value;
+  const poster=document.getElementById("moviePoster").value.trim();
+  const video=document.getElementById("movieVideo").value.trim();
+  const description=document.getElementById("movieDescription").value.trim();
+
+  if(!title||!poster||!video){
+    alert("Please enter title, poster URL and video URL.");
+    return;
+  }
+
+  if(!/^https?:\/\//i.test(poster)||!/^https?:\/\//i.test(video)){
+    alert("Please enter valid HTTP or HTTPS URLs.");
+    return;
+  }
+
+  if(editId){
+    const index=movies.findIndex(m=>m.id===editId);
+    if(index!==-1){
+      movies[index]={...movies[index],title,category,poster,video,description};
+    }
+    editId=null;
+    document.getElementById("saveButton").textContent="+ ADD CONTENT";
+  }else{
+    movies.unshift({
+      id:Date.now().toString(),
+      title,category,poster,video,description
+    });
+  }
+
+  saveData();
+  clearForm();
+  renderMovies();
+  renderAdmin();
+  alert("Content saved successfully!");
+}
+
+function clearForm(){
+  ["movieTitle","moviePoster","movieVideo","movieDescription"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+}
+
+function renderAdmin(){
+  const list=document.getElementById("adminMovieList");
+  if(movies.length===0){
+    list.innerHTML='<p class="empty">No content added yet.</p>';
+    return;
+  }
+
+  list.innerHTML=movies.map(m=>`
+    <div class="admin-item">
+      <b>${escapeHTML(m.title)}</b>
+      <p style="color:#aaa;font-size:12px">${escapeHTML(m.category)}</p>
+      <button class="edit" onclick="editMovie('${m.id}')">EDIT</button>
+      <button class="delete" onclick="deleteMovie('${m.id}')">DELETE</button>
+    </div>
+  `).join("");
+}
+
+function editMovie(id){
+  const m=movies.find(x=>x.id===id);
+  if(!m)return;
+
+  editId=id;
+  document.getElementById("movieTitle").value=m.title;
+  document.getElementById("movieCategory").value=m.category;
+  document.getElementById("moviePoster").value=m.poster;
+  document.getElementById("movieVideo").value=m.video;
+  document.getElementById("movieDescription").value=m.description;
+  document.getElementById("saveButton").textContent="UPDATE CONTENT";
+  window.scrollTo(0,0);
+}
+
+function deleteMovie(id){
+  if(!confirm("Are you sure you want to delete this content?"))return;
+  movies=movies.filter(m=>m.id!==id);
+  saveData();
+  renderMovies();
+  renderAdmin();
+}
+
+renderMovies();
+showPage("homePage");
+</script>
+
+</body>
+</html>
